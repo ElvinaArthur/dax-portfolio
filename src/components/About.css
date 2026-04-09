@@ -1,0 +1,112 @@
+.about {
+  padding: var(--section-pad);
+  background: var(--navy-mid);
+  position: relative;
+}
+.about::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-blue), transparent);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 80px;
+  align-items: start;
+}
+
+.about__text {
+  font-size: 0.875rem;
+  color: var(--slate-light);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.about__interests {
+  margin-top: 32px;
+}
+.about__interest-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--slate);
+  display: block;
+  margin-bottom: 14px;
+}
+.about__tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.about__tag {
+  padding: 6px 16px;
+  border: 1px solid var(--border-blue);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--blue-glow);
+  background: rgba(63,110,255,0.06);
+  text-transform: uppercase;
+}
+
+/* Stats */
+.about__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.about__stat {
+  background: var(--navy-soft);
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.about__stat::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--blue-royal), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.about__stat:hover { border-color: var(--border-blue); }
+.about__stat:hover::before { transform: scaleX(1); }
+
+.about__stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.about__stat-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
