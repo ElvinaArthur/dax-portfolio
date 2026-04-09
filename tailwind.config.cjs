@@ -35,6 +35,7 @@ module.exports = {
         'orb-float': 'orbFloat 12s ease-in-out infinite',
         'pulse-slow': 'pulse 2s ease infinite',
         'scroll-drop': 'scrollDrop 2s ease infinite',
+        spin: 'spin 1s linear infinite',
       },
       keyframes: {
         fadeUp: {
@@ -54,6 +55,9 @@ module.exports = {
           '50%': { transform: 'scaleY(1)', transformOrigin: 'top' },
           '51%': { transform: 'scaleY(1)', transformOrigin: 'bottom' },
           '100%': { transform: 'scaleY(0)', transformOrigin: 'bottom' },
+        },
+        spin: {
+          to: { transform: 'rotate(360deg)' },
         },
       },
     },
